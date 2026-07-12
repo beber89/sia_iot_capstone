@@ -1,0 +1,23 @@
+{% if messages %}
+<ul class="message-items">
+    {% for message in messages %}
+    <li class="message-item">
+        <strong class="message-topic">{{ message.topic }}</strong>
+        {% if message.json_fields is not none %}
+        <dl class="json-fields">
+            {% for field in message.json_fields %}
+            <div class="json-field">
+                <dt>{{ field.label }}</dt>
+                <dd>{{ field.value }}</dd>
+            </div>
+            {% endfor %}
+        </dl>
+        {% else %}
+        <span class="message-payload">{{ message.payload }}</span>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state message-empty">No messages received.</p>
+{% endif %}

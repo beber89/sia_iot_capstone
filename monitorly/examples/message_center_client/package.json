@@ -1,0 +1,11 @@
+{
+  "name": "message_center_client",
+  "version": "0.0.1",
+  "description": "A simple node program to showcase client connection to message_center from another VM",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}

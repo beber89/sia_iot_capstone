@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MQTT Subscriber</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body>
+    <main class="shell">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">MQTT subscriber</p>
+                <h1>Monitorly</h1>
+            </div>
+            <p class="header-note">Live broker console</p>
+        </header>
+
+        {% include "connection.html" %}
+
+        <div class="workspace">
+            <section class="panel topics-panel" aria-labelledby="topics-heading">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">Subscriptions</p>
+                        <h2 id="topics-heading">Topics</h2>
+                    </div>
+                </div>
+                <form class="topic-form" hx-post="/topics" hx-target="#topics" hx-swap="innerHTML" hx-on::after-request="this.reset()">
+                    <label class="sr-only" for="topic">Topic</label>
+                    <input type="text" id="topic" name="topic" placeholder="sensors/temperature" required>
+                    <button class="secondary-button" type="submit">Add topic</button>
+                </form>
+                <div id="topics" class="topics-list" hx-get="/topics" hx-trigger="load" hx-swap="innerHTML"></div>
+            </section>
+
+            <section class="panel messages-panel" aria-labelledby="messages-heading">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">Incoming data</p>
+                        <h2 id="messages-heading">Messages</h2>
+                    </div>
+                    <span class="live-indicator"><span></span>Live</span>
+                </div>
+                <div id="messages" class="message-feed" hx-get="/messages" hx-trigger="load, every 1s" hx-swap="innerHTML"></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

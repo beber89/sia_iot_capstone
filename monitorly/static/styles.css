@@ -1,0 +1,420 @@
+:root {
+    color-scheme: dark;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #e6edf7;
+    background: #080d18;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.08), transparent 30rem),
+        #080d18;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.shell {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 48px 0 64px;
+}
+
+.page-header,
+.section-heading,
+.connection-form,
+.topic-form,
+.topic-item,
+.live-indicator {
+    display: flex;
+    align-items: center;
+}
+
+.page-header {
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+h2 {
+    margin-bottom: 0;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+}
+
+.eyebrow,
+.section-kicker {
+    margin-bottom: 8px;
+    color: #22d3ee;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.header-note {
+    margin-bottom: 0;
+    color: #77859a;
+    font-size: 0.9rem;
+}
+
+.panel {
+    border: 1px solid #202b3d;
+    border-radius: 14px;
+    background: rgba(15, 23, 38, 0.92);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+}
+
+.connection-panel,
+.topics-panel,
+.messages-panel {
+    padding: 24px;
+}
+
+.connection-panel {
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.section-kicker {
+    margin-bottom: 5px;
+    color: #66758c;
+    font-size: 0.65rem;
+}
+
+.connection-status {
+    max-width: 55%;
+    color: #94a3b8;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.78rem;
+    text-align: right;
+}
+
+.connection-form,
+.topic-form {
+    gap: 12px;
+}
+
+.field {
+    display: grid;
+    gap: 7px;
+}
+
+.field-grow {
+    flex: 1;
+}
+
+.port-field {
+    width: 140px;
+}
+
+label {
+    color: #94a3b8;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #2a374b;
+    border-radius: 8px;
+    outline: none;
+    color: #edf6ff;
+    background: #0a111e;
+    padding: 0 13px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+input::placeholder {
+    color: #4c5b70;
+}
+
+input:focus {
+    border-color: #22d3ee;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.1);
+}
+
+.primary-button,
+.disconnect-button,
+.secondary-button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    padding: 0 20px;
+    font-weight: 700;
+}
+
+.primary-button {
+    align-self: end;
+    color: #041014;
+    background: #22d3ee;
+}
+
+.primary-button:hover {
+    background: #67e8f9;
+}
+
+.disconnect-button {
+    align-self: end;
+    color: #fff1f2;
+    background: #be123c;
+}
+
+.disconnect-button:hover {
+    background: #e11d48;
+}
+
+input[readonly] {
+    cursor: not-allowed;
+    color: #8190a5;
+    background: #101827;
+}
+
+.connection-status.connected {
+    color: #34d399;
+}
+
+.secondary-button {
+    flex: 0 0 auto;
+    border: 1px solid #314159;
+    color: #d8e3f1;
+    background: #172235;
+}
+
+.secondary-button:hover {
+    border-color: #22d3ee;
+    color: #67e8f9;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.6fr);
+    gap: 20px;
+}
+
+.topics-panel,
+.messages-panel {
+    min-height: 440px;
+}
+
+.topic-form input {
+    min-width: 0;
+}
+
+.topics-list {
+    margin-top: 20px;
+}
+
+.topic-items,
+.message-items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.topic-item {
+    gap: 11px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #1d293a;
+}
+
+.topic-checkbox {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #22d3ee;
+}
+
+.topic-name,
+.message-topic,
+.message-payload {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.json-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+    margin: 0;
+}
+
+.json-field {
+    min-width: 0;
+    padding: 9px 10px;
+    border: 1px solid #243248;
+    border-radius: 7px;
+    background: #0d1625;
+}
+
+.json-field dt {
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+    color: #70829b;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.json-field dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: #d7e2ef;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.78rem;
+}
+
+.topic-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #cbd7e6;
+    font-size: 0.82rem;
+}
+
+.live-indicator {
+    gap: 7px;
+    color: #34d399;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.live-indicator span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.1);
+}
+
+.message-feed {
+    height: 345px;
+    overflow-y: auto;
+    border: 1px solid #1d293a;
+    border-radius: 9px;
+    background: #090f1a;
+}
+
+.message-item {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.7fr) minmax(0, 1.5fr);
+    gap: 20px;
+    padding: 13px 15px;
+    border-bottom: 1px solid #172235;
+}
+
+.message-item:nth-child(even) {
+    background: rgba(23, 34, 53, 0.32);
+}
+
+.message-topic {
+    overflow-wrap: anywhere;
+    color: #22d3ee;
+    font-size: 0.76rem;
+}
+
+.message-payload {
+    overflow-wrap: anywhere;
+    color: #b6c2d2;
+    font-size: 0.78rem;
+    white-space: pre-wrap;
+}
+
+.empty-state {
+    margin: 40px 0;
+    color: #607087;
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+.message-empty {
+    margin-top: 150px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 760px) {
+    .shell {
+        width: min(100% - 24px, 560px);
+        padding-top: 28px;
+    }
+
+    .header-note {
+        display: none;
+    }
+
+    .connection-form,
+    .topic-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .port-field {
+        width: 100%;
+    }
+
+    .primary-button,
+    .disconnect-button,
+    .secondary-button {
+        width: 100%;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .topics-panel,
+    .messages-panel {
+        min-height: 0;
+    }
+
+    .message-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+}

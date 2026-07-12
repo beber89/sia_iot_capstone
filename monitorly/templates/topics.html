@@ -1,0 +1,21 @@
+{% if topics %}
+<ul class="topic-items">
+    {% for topic in topics %}
+    <li class="topic-item">
+        <input
+            class="topic-checkbox"
+            type="checkbox"
+            checked
+            aria-label="Unsubscribe from {{ topic }}"
+            hx-delete="/topics?topic={{ topic | urlencode }}"
+            hx-trigger="change"
+            hx-target="#topics"
+            hx-swap="innerHTML"
+        >
+        <span class="topic-name">{{ topic }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="empty-state">No topics added.</p>
+{% endif %}

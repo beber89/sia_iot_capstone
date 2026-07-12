@@ -1,0 +1,28 @@
+<section id="connection-panel" class="panel connection-panel" aria-labelledby="connection-heading">
+    <div class="section-heading">
+        <div>
+            <p class="section-kicker">Broker</p>
+            <h2 id="connection-heading">Connection</h2>
+        </div>
+        <div class="connection-status{% if connected %} connected{% endif %}" aria-live="polite">{{ status }}</div>
+    </div>
+    {% if connected %}
+    <form class="connection-form" hx-post="/disconnect" hx-target="#connection-panel" hx-swap="outerHTML">
+    {% else %}
+    <form class="connection-form" hx-post="/connect" hx-target="#connection-panel" hx-swap="outerHTML">
+    {% endif %}
+        <div class="field field-grow">
+            <label for="ip">IP address</label>
+            <input type="text" id="ip" name="ip" value="{{ ip }}" required{% if connected %} readonly{% endif %}>
+        </div>
+        <div class="field port-field">
+            <label for="port">Port</label>
+            <input type="number" id="port" name="port" value="{{ port }}" required{% if connected %} readonly{% endif %}>
+        </div>
+        {% if connected %}
+        <button class="disconnect-button" type="submit">Disconnect</button>
+        {% else %}
+        <button class="primary-button" type="submit">Connect</button>
+        {% endif %}
+    </form>
+</section>
